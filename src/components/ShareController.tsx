@@ -113,6 +113,26 @@ export function ShareController({
     }
   };
 
+  const handleCopyTextForInstagram = async () => {
+    const payload = `${shareText}\n${shareUrl}`;
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(payload);
+        ok = true;
+      } catch {
+        ok = fallbackCopy(payload);
+      }
+    } else {
+      ok = fallbackCopy(payload);
+    }
+    setShareFeedback(
+      ok
+        ? 'Message & link copied! Paste it into your Instagram DM, Bio, or Story Link Sticker.'
+        : 'Copy the link above and paste it into your Instagram DM or Story.'
+    );
+  };
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -146,7 +166,7 @@ export function ShareController({
                 <p className="mt-1.5 text-sm text-[#FFF8E9]/68">
                   {wish.isPersonalized
                     ? 'Names and your personal note stay preserved in this link.'
-                    : 'Invite someone into this interactive 3D Christmas world.'}
+                    : 'Share this Christmas surprise on WhatsApp or Instagram.'}
                 </p>
               </div>
               <button
@@ -161,7 +181,7 @@ export function ShareController({
 
             <div className="mt-5 rounded-xl border border-[#E8C77B]/20 bg-[#050E18] px-4 py-3 text-left">
               <p className="mb-1 text-[10px] font-medium tracking-[0.16em] text-[#E8C77B]/85 uppercase">
-                WhatsApp Message Preview
+                Message Preview
               </p>
               <p className="whitespace-pre-line text-xs leading-relaxed text-[#FFF8E9]/84">
                 {shareText}
@@ -220,14 +240,34 @@ export function ShareController({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-[0.15em] uppercase whitespace-nowrap transition-colors ${
-                  canUseNativeShare
-                    ? 'border border-[#E8C77B]/45 bg-[#102A25] text-[#FFF8E9] hover:bg-[#183E37]'
-                    : 'btn-champagne'
-                }`}
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#1CA851] px-6 py-3 text-xs font-bold tracking-[0.15em] text-white uppercase whitespace-nowrap transition-transform hover:scale-[1.01] active:scale-[0.98]"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Share on WhatsApp</span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleCopyTextForInstagram}
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#833AB4] via-[#E1306C] to-[#F77737] px-6 py-3 text-xs font-bold tracking-[0.15em] text-white uppercase whitespace-nowrap transition-transform hover:scale-[1.01] active:scale-[0.98]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>Share on Instagram</span>
               </a>
 
               <button

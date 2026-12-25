@@ -170,6 +170,7 @@ export function ViralChristmasWish() {
   const [nameInput, setNameInput] = useState('');
   const [hasCreatedOwn, setHasCreatedOwn] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [igCopied, setIgCopied] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [activeOrnament, setActiveOrnament] = useState<OrnamentWish | null>(null);
   const [jokeIdx, setJokeIdx] = useState(() =>
@@ -297,6 +298,38 @@ export function ViralChristmasWish() {
       setCopied(true);
       audioEngine.playSoftTap();
       window.setTimeout(() => setCopied(false), 2200);
+    }
+  };
+
+  const handleInstagramShare = async () => {
+    const payload = `${shareText}\n${shareUrl}`;
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(payload);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = payload;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      setIgCopied(true);
+      audioEngine.playSoftTap();
+      window.setTimeout(() => setIgCopied(false), 4500);
     }
   };
 
@@ -711,30 +744,63 @@ export function ViralChristmasWish() {
 
                 <p className="mt-1.5 text-xs text-[#FFF8E9]/74">
                   {hasCreatedOwn
-                    ? 'Tap below to surprise your friends on WhatsApp!'
+                    ? 'Tap below to share on WhatsApp or Instagram!'
                     : 'Type your name below to make your own surprise link.'}
                 </p>
 
                 <div className="mt-5">
                   {hasCreatedOwn ? (
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-2.5">
                       <motion.a
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        animate={{ scale: [1, 1.04, 1] }}
+                        animate={{ scale: [1, 1.035, 1] }}
                         transition={{
                           duration: 1.5,
                           repeat: Infinity,
                           ease: 'easeInOut',
                         }}
-                        className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#1CA851] px-5 text-xs font-bold tracking-[0.14em] text-white uppercase shadow-[0_10px_28px_rgba(28,168,81,0.48)]"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#1CA851] px-5 text-xs font-bold tracking-[0.14em] text-white uppercase shadow-[0_10px_28px_rgba(28,168,81,0.45)]"
                       >
                         <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>Share on WhatsApp</span>
                       </motion.a>
 
-                      <div className="flex items-center justify-center gap-3">
+                      <a
+                        href="https://www.instagram.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={handleInstagramShare}
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#833AB4] via-[#E1306C] to-[#F77737] px-5 text-xs font-bold tracking-[0.14em] text-white uppercase shadow-[0_10px_28px_rgba(225,48,108,0.38)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        >
+                          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                        </svg>
+                        <span>Share on Instagram</span>
+                      </a>
+
+                      {igCopied && (
+                        <p
+                          role="status"
+                          className="text-center text-[11px] text-[#F6E2AE]"
+                        >
+                          Copied! Paste it into your Instagram DM or Story Link Sticker.
+                        </p>
+                      )}
+
+                      <div className="flex items-center justify-center gap-3 pt-1">
                         <button
                           type="button"
                           onClick={handleQuickCopy}
