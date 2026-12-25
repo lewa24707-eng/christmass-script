@@ -4,7 +4,7 @@ interface SnowfallProps {
   intensity?: 'calm' | 'gentle' | 'festive';
 }
 
-interface Snowflake {
+interface SparkleParticle {
   x: number;
   y: number;
   radius: number;
@@ -14,7 +14,7 @@ interface Snowflake {
   swayPhase: number;
   swaySpeed: number;
   opacity: number;
-  isGoldDust: boolean;
+  isChampagne: boolean;
 }
 
 export function Snowfall({ intensity = 'gentle' }: SnowfallProps) {
@@ -56,43 +56,46 @@ export function Snowfall({ intensity = 'gentle' }: SnowfallProps) {
           : 46
         : intensity === 'festive'
           ? isMobile
-            ? 52
+            ? 56
             : 96
           : isMobile
             ? 42
-            : 78;
+            : 76;
 
-    const flakes: Snowflake[] = Array.from({ length: baseCount }, (_, idx) => {
-      const depth = Math.random(); // 0 distant -> 1 close
-      const isGoldDust = idx % 9 === 0;
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: isGoldDust
-          ? 0.9 + Math.random() * 1.4
-          : 0.7 + depth * 2.4,
-        speedY: isGoldDust
-          ? -(6 + Math.random() * 10)
-          : 14 + depth * 32,
-        driftX: (Math.random() - 0.5) * 10,
-        swayAmp: 6 + depth * 18,
-        swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.4 + Math.random() * 0.7,
-        opacity: isGoldDust
-          ? 0.25 + Math.random() * 0.45
-          : 0.22 + depth * 0.56,
-        isGoldDust,
-      };
-    });
+    const particles: SparkleParticle[] = Array.from(
+      { length: baseCount },
+      (_, idx) => {
+        const depth = Math.random();
+        const isChampagne = idx % 3 !== 0;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: isChampagne
+            ? 1.0 + Math.random() * 1.9
+            : 1.0 + depth * 2.2,
+          speedY: isChampagne
+            ? -(14 + Math.random() * 26)
+            : 10 + depth * 22,
+          driftX: (Math.random() - 0.5) * 14,
+          swayAmp: 7 + depth * 18,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.5 + Math.random() * 0.85,
+          opacity: isChampagne
+            ? 0.34 + Math.random() * 0.48
+            : 0.28 + depth * 0.46,
+          isChampagne,
+        };
+      }
+    );
 
     const drawStaticFrame = () => {
       ctx.clearRect(0, 0, width, height);
-      for (const f of flakes) {
+      for (const p of particles) {
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        ctx.fillStyle = f.isGoldDust
-          ? `rgba(232, 199, 123, ${f.opacity.toFixed(2)})`
-          : `rgba(242, 246, 250, ${f.opacity.toFixed(2)})`;
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.isChampagne
+          ? `rgba(245, 211, 122, ${p.opacity.toFixed(2)})`
+          : `rgba(242, 153, 176, ${p.opacity.toFixed(2)})`;
         ctx.fill();
       }
     };
@@ -109,41 +112,41 @@ export function Snowfall({ intensity = 'gentle' }: SnowfallProps) {
 
       ctx.clearRect(0, 0, width, height);
 
-      for (const f of flakes) {
-        f.swayPhase += f.swaySpeed * dt;
-        f.y += f.speedY * dt;
-        f.x += (f.driftX + Math.sin(f.swayPhase) * f.swayAmp) * dt * 0.65;
+      for (const p of particles) {
+        p.swayPhase += p.swaySpeed * dt;
+        p.y += p.speedY * dt;
+        p.x += (p.driftX + Math.sin(p.swayPhase) * p.swayAmp) * dt * 0.65;
 
-        if (!f.isGoldDust && f.y > height + 8) {
-          f.y = -8;
-          f.x = Math.random() * width;
-        } else if (f.isGoldDust && f.y < -12) {
-          f.y = height + 10;
-          f.x = Math.random() * width;
+        if (!p.isChampagne && p.y > height + 8) {
+          p.y = -8;
+          p.x = Math.random() * width;
+        } else if (p.isChampagne && p.y < -12) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
         }
 
-        if (f.x > width + 12) f.x = -12;
-        if (f.x < -12) f.x = width + 12;
+        if (p.x > width + 12) p.x = -12;
+        if (p.x < -12) p.x = width + 12;
 
-        if (f.isGoldDust) {
+        if (p.isChampagne) {
           const glow = ctx.createRadialGradient(
-            f.x,
-            f.y,
+            p.x,
+            p.y,
             0,
-            f.x,
-            f.y,
-            f.radius * 3.2
+            p.x,
+            p.y,
+            p.radius * 3.4
           );
-          glow.addColorStop(0, `rgba(246, 226, 174, ${f.opacity.toFixed(2)})`);
-          glow.addColorStop(1, 'rgba(232, 199, 123, 0)');
+          glow.addColorStop(0, `rgba(255, 232, 158, ${p.opacity.toFixed(2)})`);
+          glow.addColorStop(1, 'rgba(245, 211, 122, 0)');
           ctx.beginPath();
           ctx.fillStyle = glow;
-          ctx.arc(f.x, f.y, f.radius * 3.2, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.radius * 3.4, 0, Math.PI * 2);
           ctx.fill();
         } else {
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(242, 246, 250, ${f.opacity.toFixed(2)})`;
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(242, 153, 176, ${p.opacity.toFixed(2)})`;
           ctx.fill();
         }
       }

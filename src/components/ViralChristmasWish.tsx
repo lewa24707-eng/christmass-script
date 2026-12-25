@@ -5,15 +5,15 @@ import {
   ArrowRight,
   Check,
   Copy,
-  Gift,
   Laugh,
   MessageCircle,
   PenLine,
   RotateCcw,
   Share2,
   Sparkles,
+  Star,
 } from 'lucide-react';
-import forestPortrait from '../assets/images/christmas_forest_portrait_1798139691326.jpg';
+import galaHero from '../assets/images/new_year_2027_gala_1798230735697.jpg';
 import {
   CHRISTMAS_JOKES,
   ORNAMENT_WISHES,
@@ -37,15 +37,15 @@ import { ChristmasCountdown } from './ChristmasCountdown';
 import { MusicController } from './MusicController';
 import { ShareController } from './ShareController';
 
-const LIGHT_BULB_COLORS = [
-  '#F6E2AE',
-  '#E04D5E',
-  '#4EE0A2',
-  '#FFD26E',
-  '#FFF8E9',
+const GALA_BULB_COLORS = [
+  '#F5D37A',
+  '#F299B0',
+  '#E8EEF7',
+  '#C4B5FD',
+  '#FFE7A3',
 ];
 
-function FairyLightsStrip() {
+function GalaLightsStrip() {
   const bulbs = Array.from({ length: 14 });
   return (
     <div
@@ -53,7 +53,7 @@ function FairyLightsStrip() {
       className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-start justify-around overflow-hidden px-1"
     >
       <svg
-        className="pointer-events-none absolute inset-x-0 top-0 h-8 w-full text-[#E8C77B]/35"
+        className="pointer-events-none absolute inset-x-0 top-0 h-8 w-full text-[#F5D37A]/38"
         viewBox="0 0 1000 32"
         preserveAspectRatio="none"
         fill="none"
@@ -65,22 +65,22 @@ function FairyLightsStrip() {
         />
       </svg>
       {bulbs.map((_, i) => {
-        const color = LIGHT_BULB_COLORS[i % LIGHT_BULB_COLORS.length];
+        const color = GALA_BULB_COLORS[i % GALA_BULB_COLORS.length];
         const drop = i % 2 === 0 ? 'mt-2' : 'mt-3.5';
         return (
           <motion.span
             key={i}
-            animate={{ opacity: [0.5, 1, 0.5], scale: [0.9, 1.12, 0.9] }}
+            animate={{ opacity: [0.45, 1, 0.45], scale: [0.88, 1.18, 0.88] }}
             transition={{
-              duration: 1.7 + (i % 4) * 0.4,
-              delay: (i % 5) * 0.22,
+              duration: 1.5 + (i % 4) * 0.35,
+              delay: (i % 5) * 0.2,
               repeat: Infinity,
               ease: 'easeInOut',
             }}
             className={`${drop} block h-2.5 w-2.5 rounded-full sm:h-3 sm:w-3`}
             style={{
               backgroundColor: color,
-              boxShadow: `0 0 10px ${color}, 0 0 22px ${color}`,
+              boxShadow: `0 0 12px ${color}, 0 0 24px ${color}`,
             }}
           />
         );
@@ -97,41 +97,41 @@ interface AnimatedNextButtonProps {
 function AnimatedNextButton({ label, onClick }: AnimatedNextButtonProps) {
   return (
     <div className="relative inline-flex items-center justify-center">
-      {/* Pulsing golden aura ring */}
+      {/* Pulsing champagne & rose-gold aura halo */}
       <motion.span
         aria-hidden="true"
-        animate={{ scale: [1, 1.24, 1], opacity: [0.45, 0.85, 0.45] }}
-        transition={{ duration: 1.65, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-r from-[#E8C77B]/65 via-[#FFF0BE]/70 to-[#D43F54]/55 blur-md"
+        animate={{ scale: [1, 1.26, 1], opacity: [0.45, 0.9, 0.45] }}
+        transition={{ duration: 1.55, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-r from-[#F5D37A]/70 via-[#F299B0]/65 to-[#A78BFA]/65 blur-md"
       />
       {/* Expanding ripple ring */}
       <motion.span
         aria-hidden="true"
-        animate={{ scale: [0.95, 1.38], opacity: [0.65, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
-        className="pointer-events-none absolute inset-0 rounded-full border border-[#F6E2AE]/75"
+        animate={{ scale: [0.95, 1.42], opacity: [0.7, 0] }}
+        transition={{ duration: 1.65, repeat: Infinity, ease: 'easeOut' }}
+        className="pointer-events-none absolute inset-0 rounded-full border border-[#F5D37A]/80"
       />
 
       <motion.button
         type="button"
         onClick={onClick}
-        animate={{ y: [0, -5, 0], scale: [1, 1.04, 1] }}
-        transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+        animate={{ y: [0, -5, 0], scale: [1, 1.045, 1] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
         whileHover={{ scale: 1.09 }}
         whileTap={{ scale: 0.91 }}
-        className="relative inline-flex min-h-[54px] cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full border-2 border-[#FFF4CE]/80 bg-gradient-to-r from-[#D4A246] via-[#F8E4A8] to-[#D4A246] px-10 py-3.5 text-sm font-bold tracking-[0.18em] text-[#1D1204] uppercase shadow-[0_12px_34px_rgba(232,199,123,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF8E9]"
+        className="relative inline-flex min-h-[54px] cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full border-2 border-[#FFF8E9]/85 bg-gradient-to-r from-[#E2B24E] via-[#FFF0BE] to-[#E2B24E] px-10 py-3.5 text-sm font-bold tracking-[0.18em] text-[#140E28] uppercase shadow-[0_12px_36px_rgba(245,211,122,0.52)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF8E9]"
       >
         {/* Continuous diagonal shimmer sweep */}
         <motion.span
           aria-hidden="true"
           animate={{ x: ['-160%', '220%'] }}
           transition={{
-            duration: 1.85,
+            duration: 1.7,
             repeat: Infinity,
-            repeatDelay: 0.55,
+            repeatDelay: 0.45,
             ease: 'easeInOut',
           }}
-          className="pointer-events-none absolute inset-y-0 w-16 -skew-x-24 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+          className="pointer-events-none absolute inset-y-0 w-16 -skew-x-24 bg-gradient-to-r from-transparent via-white/85 to-transparent"
         />
 
         <span className="relative z-10">{label}</span>
@@ -139,7 +139,7 @@ function AnimatedNextButton({ label, onClick }: AnimatedNextButtonProps) {
         <motion.span
           aria-hidden="true"
           animate={{ x: [0, 6, 0] }}
-          transition={{ duration: 0.95, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
           className="relative z-10 inline-flex items-center"
         >
           <ArrowRight className="h-5 w-5 stroke-[2.6]" />
@@ -149,18 +149,18 @@ function AnimatedNextButton({ label, onClick }: AnimatedNextButtonProps) {
   );
 }
 
-const FRIENDLY_WISHES = [
-  'Hope today is packed with great food, loud laughs, zero stress, and people who make your cheeks hurt from smiling.',
-  'Take a real break, sleep in, and pretend calories don’t exist — that’s official holiday law.',
-  'Here’s to big wins, good health, peace of mind, and way more stories worth laughing about!',
+const NEW_YEAR_TOAST = [
+  'We survived 2026 — honestly, that alone deserves champagne and a standing ovation.',
+  'Here’s to 365 brand-new days of big wins, loud laughs, soft mornings, and zero weird plot twists.',
+  'May your goals actually stick, your bank account smile, and your favorite people stay right by your side all through 2027!',
 ];
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5;
 
 const stepVariants = {
-  initial: { opacity: 0, scale: 0.92, y: 28 },
+  initial: { opacity: 0, scale: 0.9, y: 28 },
   animate: { opacity: 1, scale: 1, y: 0 },
-  exit: { opacity: 0, scale: 1.06, y: -24 },
+  exit: { opacity: 0, scale: 1.07, y: -24 },
 };
 
 export function ViralChristmasWish() {
@@ -172,7 +172,7 @@ export function ViralChristmasWish() {
   const [copied, setCopied] = useState(false);
   const [igCopied, setIgCopied] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
-  const [activeOrnament, setActiveOrnament] = useState<OrnamentWish | null>(null);
+  const [activeStar, setActiveStar] = useState<OrnamentWish | null>(null);
   const [jokeIdx, setJokeIdx] = useState(() =>
     Math.floor(Math.random() * CHRISTMAS_JOKES.length)
   );
@@ -234,7 +234,7 @@ export function ViralChristmasWish() {
     audioEngine.playOrnamentBell();
     setStep((prev) => {
       const next = Math.min(5, prev + 1) as Step;
-      if (next === 5) {
+      if (next === 1 || next === 5) {
         audioEngine.playFireworkBloom();
       }
       return next;
@@ -344,16 +344,16 @@ export function ViralChristmasWish() {
     });
   };
 
-  const handleTapOrnament = (item: OrnamentWish) => {
+  const handleTapStar = (item: OrnamentWish) => {
     ensureMusicStarted();
     audioEngine.playOrnamentBell();
-    setActiveOrnament(item);
+    setActiveStar(item);
   };
 
   const handleReplay = () => {
     audioEngine.playSoftTap();
     setCurtainSplitting(false);
-    setActiveOrnament(null);
+    setActiveStar(null);
     setShowPunchline(false);
     setStep(0);
   };
@@ -362,19 +362,19 @@ export function ViralChristmasWish() {
   const currentJoke = CHRISTMAS_JOKES[jokeIdx];
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-gradient-to-b from-[#2A0812] via-[#131C26] to-[#0B231E] text-[#FFF8E9]">
-      {/* Hanging twinkling Christmas lights along the top edge */}
-      <FairyLightsStrip />
+    <div className="relative h-dvh w-full overflow-hidden bg-gradient-to-b from-[#050814] via-[#150E2F] to-[#0A1428] text-[#FFF8E9]">
+      {/* Gala champagne, rose-gold & silver lights along top edge */}
+      <GalaLightsStrip />
 
-      {/* Crisp lightweight snow & golden sparkle overlay */}
+      {/* Rising golden champagne bubbles & drifting rose-gold sparkles */}
       <Snowfall intensity={step >= 1 ? 'festive' : 'gentle'} />
 
-      {/* Celebratory fireworks behind the greeting steps */}
-      {step === 5 && (
+      {/* Dazzling New Year fireworks across hero & finale steps */}
+      {(step === 1 || step === 5) && (
         <Fireworks onFireworkBloom={() => audioEngine.playFireworkBloom()} />
       )}
 
-      {/* Top whisper chrome: back button (screens 2-5) + single mute button */}
+      {/* Top whisper chrome: back button (steps 2-5) + single mute toggle */}
       <div className="safe-pt fixed inset-x-0 top-7 z-40 flex items-center justify-between px-4 sm:px-6">
         <div>
           {step > 1 && (
@@ -382,7 +382,7 @@ export function ViralChristmasWish() {
               type="button"
               onClick={goBack}
               aria-label="Go back"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C77B]/35 bg-[#07111D]/78 text-[#F6E2AE] transition-colors hover:border-[#E8C77B]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F5D37A]/38 bg-[#09081A]/80 text-[#F6E2AE] transition-colors hover:border-[#F5D37A]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -395,7 +395,7 @@ export function ViralChristmasWish() {
         />
       </div>
 
-      {/* STEP 0: Velvet Curtain + Giant Touch-to-Open Gift Box */}
+      {/* STEP 0: Midnight Indigo Velvet Curtain + 2027 Surprise Gift Opener */}
       <AnimatePresence>
         {step === 0 && (
           <motion.div
@@ -408,10 +408,10 @@ export function ViralChristmasWish() {
               aria-hidden="true"
               animate={curtainSplitting ? { x: '-102%' } : { x: '0%' }}
               transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}
-              className="absolute inset-y-0 left-0 w-1/2 border-r border-[#E8C77B]/30 bg-gradient-to-r from-[#2D0712] via-[#5A0E22] to-[#3B0A18] shadow-2xl"
+              className="absolute inset-y-0 left-0 w-1/2 border-r border-[#F5D37A]/35 bg-gradient-to-r from-[#090617] via-[#21144A] to-[#120C2E] shadow-2xl"
               style={{
                 backgroundImage:
-                  'repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.0) 18px, rgba(255,210,140,0.05) 36px)',
+                  'repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.0) 18px, rgba(245,211,122,0.06) 36px)',
               }}
             />
 
@@ -419,10 +419,10 @@ export function ViralChristmasWish() {
               aria-hidden="true"
               animate={curtainSplitting ? { x: '102%' } : { x: '0%' }}
               transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}
-              className="absolute inset-y-0 right-0 w-1/2 border-l border-[#E8C77B]/30 bg-gradient-to-l from-[#2D0712] via-[#5A0E22] to-[#3B0A18] shadow-2xl"
+              className="absolute inset-y-0 right-0 w-1/2 border-l border-[#F5D37A]/35 bg-gradient-to-l from-[#090617] via-[#21144A] to-[#120C2E] shadow-2xl"
               style={{
                 backgroundImage:
-                  'repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.0) 18px, rgba(255,210,140,0.05) 36px)',
+                  'repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.0) 18px, rgba(245,211,122,0.06) 36px)',
               }}
             />
 
@@ -438,10 +438,10 @@ export function ViralChristmasWish() {
               <ChristmasGift
                 dedicationText={
                   wish.sender
-                    ? `${wish.sender} sent you a special surprise 🎁`
+                    ? `${wish.sender} sent you a New Year 2027 surprise 🎆`
                     : wish.recipient
-                      ? `A special Christmas surprise for ${wish.recipient} 🎁`
-                      : 'A Special Christmas Surprise 🎁'
+                      ? `A special 2027 surprise for ${wish.recipient} 🎆`
+                      : 'A Special New Year 2027 Surprise 🎆'
                 }
                 onTriggerOpenSound={() => {
                   ensureMusicStarted();
@@ -454,10 +454,10 @@ export function ViralChristmasWish() {
         )}
       </AnimatePresence>
 
-      {/* EVENT-DRIVEN FULL-SCREEN STAGE (zero scroll!) */}
+      {/* EVENT-DRIVEN FULL-SCREEN GALA STAGE (zero scroll!) */}
       <main className="safe-pb relative z-20 mx-auto flex h-dvh w-full max-w-lg flex-col items-center justify-center px-5 pt-16 pb-8 text-center">
         <AnimatePresence mode="wait">
-          {/* STEP 1: Shining Sender Name + Hero Photo + Live Countdown */}
+          {/* STEP 1: Dazzling Happy New Year 2027 Hero + Live Countdown */}
           {step === 1 && (
             <motion.section
               key="step-1"
@@ -465,13 +465,13 @@ export function ViralChristmasWish() {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-              className="flex w-full flex-col items-center justify-between gap-4"
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="flex w-full flex-col items-center justify-between gap-3.5"
             >
               <div className="flex flex-col items-center">
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2em] text-[#E8C77B] uppercase">
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.22em] text-[#F5D37A] uppercase">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{wish.sender ? 'Sent just for you' : 'Christmas 2026'}</span>
+                  <span>{wish.sender ? 'Cheers to you' : 'Midnight Gala'}</span>
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 </p>
 
@@ -481,48 +481,59 @@ export function ViralChristmasWish() {
                     initial={{ scale: 0.85, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: 'spring', stiffness: 220, damping: 14 }}
-                    className="font-display mt-1 text-[clamp(2.3rem,10vw,3.6rem)] leading-[1.02] font-semibold text-[#F6E2AE]"
+                    className="font-display mt-0.5 text-[clamp(2.1rem,9vw,3.3rem)] leading-[1.02] font-semibold text-[#F6E2AE]"
                     style={{
                       textShadow:
-                        '0 0 26px rgba(232,199,123,0.5), 0 4px 18px rgba(0,0,0,0.65)',
+                        '0 0 28px rgba(245,211,122,0.55), 0 4px 18px rgba(0,0,0,0.7)',
                     }}
                   >
                     {displayName}
                   </motion.h1>
                 )}
 
-                <p className="mt-1 text-[11px] font-medium tracking-[0.22em] text-[#FFF8E9]/78 uppercase">
-                  {displayName ? 'wishes you a very' : 'Wishing you a very'}
+                <p className="mt-0.5 text-[11px] font-medium tracking-[0.24em] text-[#E8EEF7]/80 uppercase">
+                  {displayName ? 'wishes you a dazzling' : 'Wishing you a dazzling'}
                 </p>
 
-                <h2
-                  className="font-display text-[clamp(2.6rem,11vw,4rem)] leading-[0.98] font-semibold text-[#FFF8E9]"
+                <motion.h2
+                  animate={{ scale: [1, 1.025, 1] }}
+                  transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="font-display text-[clamp(2.4rem,10vw,3.8rem)] leading-[0.98] font-semibold text-[#FFF8E9]"
                   style={{
                     textShadow:
-                      '0 0 30px rgba(224,77,94,0.42), 0 6px 20px rgba(0,0,0,0.75)',
+                      '0 0 32px rgba(242,153,176,0.45), 0 6px 22px rgba(0,0,0,0.8)',
                   }}
                 >
-                  Merry Christmas
-                </h2>
+                  Happy New Year
+                </motion.h2>
+
+                <motion.p
+                  animate={{ opacity: [0.85, 1, 0.85] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                  className="font-display mt-0.5 bg-gradient-to-r from-[#F5D37A] via-[#FFF4D2] to-[#F299B0] bg-clip-text text-[clamp(2.6rem,11vw,3.9rem)] leading-none font-bold tracking-[0.06em] text-transparent"
+                  style={{ filter: 'drop-shadow(0 0 18px rgba(245,211,122,0.4))' }}
+                >
+                  2027
+                </motion.p>
 
                 <ChristmasCountdown />
               </div>
 
-              <div className="relative h-[220px] w-full max-w-[260px] overflow-hidden rounded-[2rem] border-2 border-[#E8C77B]/60 bg-[#091522] p-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)] sm:h-[260px] sm:max-w-[300px]">
+              <div className="relative h-[200px] w-full max-w-[260px] overflow-hidden rounded-[2rem] border-2 border-[#F5D37A]/60 bg-[#070616] p-1.5 shadow-[0_18px_46px_rgba(0,0,0,0.65)] sm:h-[240px] sm:max-w-[290px]">
                 <img
-                  src={forestPortrait}
-                  alt="Glowing illuminated Christmas tree in a snowy winter forest"
+                  src={galaHero}
+                  alt="Golden champagne fireworks bursting over a glowing midnight city skyline"
                   className="h-full w-full rounded-[1.6rem] object-cover"
                 />
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1.5">
                 <AnimatedNextButton label="Next" onClick={goNext} />
               </div>
             </motion.section>
           )}
 
-          {/* STEP 2: Friendly Message Card */}
+          {/* STEP 2: Champagne Toast & Friendly New Year Message */}
           {step === 2 && (
             <motion.section
               key="step-2"
@@ -533,19 +544,19 @@ export function ViralChristmasWish() {
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="flex w-full flex-col items-center gap-6"
             >
-              <div className="w-full rounded-2xl border border-[#E8C77B]/40 bg-[#0A141E]/90 px-6 py-8 shadow-2xl">
-                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#E8C77B] uppercase">
-                  {wish.recipient ? `Hey ${wish.recipient}!` : 'Just For You'}
+              <div className="w-full rounded-2xl border border-[#F5D37A]/40 bg-[#0C0B20]/90 px-6 py-8 shadow-2xl">
+                <p className="text-[11px] font-semibold tracking-[0.24em] text-[#F5D37A] uppercase">
+                  {wish.recipient ? `Cheers, ${wish.recipient}!` : 'A Toast To 2027'}
                 </p>
 
                 {wish.customMessage && (
-                  <p className="font-display my-4 border-y border-[#E8C77B]/25 py-3 text-xl italic leading-relaxed text-[#F6E2AE]">
+                  <p className="font-display my-4 border-y border-[#F5D37A]/25 py-3 text-xl italic leading-relaxed text-[#F6E2AE]">
                     “{wish.customMessage}”
                   </p>
                 )}
 
                 <div className="mt-4 space-y-3.5">
-                  {FRIENDLY_WISHES.map((line, i) => (
+                  {NEW_YEAR_TOAST.map((line, i) => (
                     <motion.p
                       key={i}
                       initial={{ opacity: 0, y: 12 }}
@@ -563,7 +574,7 @@ export function ViralChristmasWish() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.72, duration: 0.4 }}
-                    className="font-display mt-5 text-2xl italic text-[#E8C77B]"
+                    className="font-display mt-5 text-2xl italic text-[#F5D37A]"
                   >
                     — {wish.sender}
                   </motion.p>
@@ -574,7 +585,7 @@ export function ViralChristmasWish() {
             </motion.section>
           )}
 
-          {/* STEP 3: Interactive Hanging Ornaments */}
+          {/* STEP 3: Interactive 2027 Fortune Stars */}
           {step === 3 && (
             <motion.section
               key="step-3"
@@ -585,42 +596,41 @@ export function ViralChristmasWish() {
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="flex w-full flex-col items-center gap-6"
             >
-              <div className="w-full rounded-2xl border border-[#E8C77B]/35 bg-[#250A14]/84 px-5 py-6 shadow-2xl">
-                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#E8C77B] uppercase">
-                  Tap Any Ornament!
+              <div className="w-full rounded-2xl border border-[#F5D37A]/38 bg-[#181036]/86 px-5 py-6 shadow-2xl">
+                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#F5D37A] uppercase">
+                  Pick Your 2027 Fortune Star!
                 </p>
-                <p className="mt-1 text-xs text-[#FFF8E9]/70">
-                  Each one hides a Christmas wish or joke
+                <p className="mt-1 text-xs text-[#E8EEF7]/74">
+                  Tap any glowing star to reveal your vibe for the year
                 </p>
 
                 <div className="mt-5 grid grid-cols-4 gap-3.5">
                   {ORNAMENT_WISHES.slice(0, 8).map((item, idx) => {
-                    const selected = activeOrnament?.id === item.id;
+                    const selected = activeStar?.id === item.id;
                     return (
                       <motion.button
                         key={item.id}
                         type="button"
-                        onClick={() => handleTapOrnament(item)}
-                        whileTap={{ scale: 0.88 }}
-                        whileHover={{ scale: 1.1 }}
-                        aria-label={`Open ornament ${item.title}`}
+                        onClick={() => handleTapStar(item)}
+                        whileTap={{ scale: 0.86 }}
+                        whileHover={{ scale: 1.12, rotate: 8 }}
+                        aria-label={`Reveal fortune ${item.title}`}
                         className="group flex flex-col items-center justify-center focus:outline-none"
                       >
-                        <span className="h-3 w-px bg-[#E8C77B]/65" />
                         <span
                           className={`flex h-13 w-13 items-center justify-center rounded-full border-2 transition-shadow ${
                             selected
-                              ? 'border-[#FFF8E9] shadow-[0_0_20px_rgba(232,199,123,0.9)]'
-                              : 'border-[#E8C77B]/55'
+                              ? 'border-[#FFF8E9] shadow-[0_0_24px_rgba(245,211,122,0.95)]'
+                              : 'border-[#F5D37A]/55'
                           } ${
                             item.accent === 'gold'
-                              ? 'bg-gradient-to-br from-[#F7E3A8] via-[#CFA046] to-[#8C651D] text-[#1A1205]'
-                              : 'bg-gradient-to-br from-[#D43F54] via-[#8F1526] to-[#4F0914] text-[#FFF8E9]'
+                              ? 'bg-gradient-to-br from-[#FFF0BE] via-[#E2B24E] to-[#9E721D] text-[#140E28]'
+                              : 'bg-gradient-to-br from-[#F9B4C7] via-[#C94B7C] to-[#4C1D63] text-[#FFF8E9]'
                           }`}
                         >
-                          <Gift className="h-5 w-5" aria-hidden="true" />
+                          <Star className="h-5 w-5 fill-current" aria-hidden="true" />
                         </span>
-                        <span className="mt-1 text-[10px] tracking-[0.1em] text-[#FFF8E9]/68">
+                        <span className="mt-1.5 text-[10px] tracking-[0.1em] text-[#E8EEF7]/72">
                           #{idx + 1}
                         </span>
                       </motion.button>
@@ -628,26 +638,26 @@ export function ViralChristmasWish() {
                   })}
                 </div>
 
-                <div className="mt-5 min-h-[82px]">
+                <div className="mt-5 min-h-[84px]">
                   <AnimatePresence mode="wait">
-                    {activeOrnament ? (
+                    {activeStar ? (
                       <motion.div
-                        key={activeOrnament.id}
+                        key={activeStar.id}
                         initial={{ opacity: 0, y: 10, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -6 }}
-                        className="rounded-xl border border-[#E8C77B]/35 bg-[#0A141E]/90 px-4 py-3"
+                        className="rounded-xl border border-[#F5D37A]/35 bg-[#09081A]/90 px-4 py-3"
                       >
-                        <p className="text-[10px] font-semibold tracking-[0.18em] text-[#E8C77B] uppercase">
-                          {activeOrnament.title}
+                        <p className="text-[10px] font-semibold tracking-[0.18em] text-[#F5D37A] uppercase">
+                          {activeStar.title}
                         </p>
                         <p className="font-display mt-1 text-lg italic leading-snug text-[#FFF8E9]">
-                          “{activeOrnament.text}”
+                          “{activeStar.text}”
                         </p>
                       </motion.div>
                     ) : (
-                      <p className="font-display pt-5 text-lg italic text-[#FFF8E9]/55">
-                        Go ahead — pop one open!
+                      <p className="font-display pt-5 text-lg italic text-[#E8EEF7]/55">
+                        Tap a star to unlock your 2027 prediction!
                       </p>
                     )}
                   </AnimatePresence>
@@ -658,7 +668,7 @@ export function ViralChristmasWish() {
             </motion.section>
           )}
 
-          {/* STEP 4: Holiday Laugh Break (Random Christmas Joke) */}
+          {/* STEP 4: New Year Laugh Break (Random Joke) */}
           {step === 4 && (
             <motion.section
               key="step-4"
@@ -669,9 +679,9 @@ export function ViralChristmasWish() {
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="flex w-full flex-col items-center gap-6"
             >
-              <div className="w-full rounded-2xl border border-[#E8C77B]/40 bg-[#0F2A24]/90 px-6 py-8 shadow-2xl">
-                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#E8C77B] uppercase">
-                  Holiday Laugh Break
+              <div className="w-full rounded-2xl border border-[#F5D37A]/40 bg-[#0D1A33]/90 px-6 py-8 shadow-2xl">
+                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#F5D37A] uppercase">
+                  New Year Laugh Break
                 </p>
 
                 <p className="font-display mt-4 text-[1.5rem] leading-snug text-[#FFF8E9] sm:text-[1.7rem]">
@@ -700,7 +710,7 @@ export function ViralChristmasWish() {
                           setShowPunchline(true);
                         }}
                         whileTap={{ scale: 0.94 }}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E8C77B]/60 bg-[#07111D]/85 px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#F6E2AE] uppercase hover:bg-[#E8C77B]/18"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#F5D37A]/60 bg-[#09081A]/85 px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#F6E2AE] uppercase hover:bg-[#F5D37A]/18"
                       >
                         <Laugh className="h-4 w-4" aria-hidden="true" />
                         <span>Reveal Punchline</span>
@@ -712,7 +722,7 @@ export function ViralChristmasWish() {
                 <button
                   type="button"
                   onClick={handleNextJoke}
-                  className="mt-3 text-xs font-medium tracking-[0.14em] text-[#FFF8E9]/70 uppercase transition-colors hover:text-[#E8C77B]"
+                  className="mt-3 text-xs font-medium tracking-[0.14em] text-[#E8EEF7]/72 uppercase transition-colors hover:text-[#F5D37A]"
                 >
                   Tell Another Joke
                 </button>
@@ -722,7 +732,7 @@ export function ViralChristmasWish() {
             </motion.section>
           )}
 
-          {/* STEP 5: Grand Fireworks Finale + Create & Share Your Own */}
+          {/* STEP 5: Grand 2027 Fireworks Finale + WhatsApp & Instagram Share */}
           {step === 5 && (
             <motion.section
               key="step-5"
@@ -733,19 +743,19 @@ export function ViralChristmasWish() {
               transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
               className="flex w-full flex-col items-center gap-5"
             >
-              <div className="w-full rounded-2xl border border-[#E8C77B]/45 bg-[#08121E]/88 px-6 py-7 shadow-2xl">
-                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#E8C77B] uppercase">
-                  Pass The Magic On
+              <div className="w-full rounded-2xl border border-[#F5D37A]/48 bg-[#09081A]/88 px-6 py-7 shadow-2xl">
+                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#F5D37A] uppercase">
+                  Share The 2027 Energy
                 </p>
 
-                <h2 className="font-display mt-2 text-[clamp(2rem,8vw,2.8rem)] leading-tight font-semibold text-[#FFF8E9]">
+                <h2 className="font-display mt-2 text-[clamp(2rem,8vw,2.75rem)] leading-tight font-semibold text-[#FFF8E9]">
                   {hasCreatedOwn ? `Ready, ${wish.sender}!` : 'Send It With Your Name'}
                 </h2>
 
-                <p className="mt-1.5 text-xs text-[#FFF8E9]/74">
+                <p className="mt-1.5 text-xs text-[#E8EEF7]/76">
                   {hasCreatedOwn
                     ? 'Tap below to share on WhatsApp or Instagram!'
-                    : 'Type your name below to make your own surprise link.'}
+                    : 'Type your name to create your own 2027 surprise link.'}
                 </p>
 
                 <div className="mt-5">
@@ -804,7 +814,7 @@ export function ViralChristmasWish() {
                         <button
                           type="button"
                           onClick={handleQuickCopy}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#E8C77B]/45 bg-[#102A25] px-4 text-xs font-semibold tracking-[0.1em] text-[#F6E2AE] uppercase"
+                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#F5D37A]/45 bg-[#1B133D] px-4 text-xs font-semibold tracking-[0.1em] text-[#F6E2AE] uppercase"
                         >
                           {copied ? (
                             <>
@@ -843,7 +853,7 @@ export function ViralChristmasWish() {
                         onChange={(e) => setNameInput(e.target.value)}
                         placeholder="Enter your name here..."
                         aria-label="Enter your name to personalize and share"
-                        className="min-h-[48px] w-full rounded-full border border-[#E8C77B]/50 bg-[#050C14] px-5 text-center text-base text-[#FFF8E9] placeholder-[#FFF8E9]/45 focus:border-[#E8C77B] focus:outline-none"
+                        className="min-h-[48px] w-full rounded-full border border-[#F5D37A]/55 bg-[#050814] px-5 text-center text-base text-[#FFF8E9] placeholder-[#E8EEF7]/45 focus:border-[#F5D37A] focus:outline-none"
                       />
                       <motion.button
                         type="submit"
@@ -857,7 +867,7 @@ export function ViralChristmasWish() {
                         className="btn-champagne inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-6 text-xs font-bold tracking-[0.16em] uppercase disabled:opacity-45"
                       >
                         <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        <span>Create My Surprise Link</span>
+                        <span>Create My 2027 Link</span>
                       </motion.button>
                     </form>
                   )}
@@ -875,17 +885,17 @@ export function ViralChristmasWish() {
                   <button
                     type="button"
                     onClick={handleReplay}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] text-[#FFF8E9]/72 uppercase hover:text-[#E8C77B]"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] text-[#E8EEF7]/72 uppercase hover:text-[#F5D37A]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Replay Gift</span>
+                    <span>Replay Surprise</span>
                   </button>
                 </div>
               </div>
 
-              <p className="text-xs tracking-[0.14em] text-[#FFF8E9]/82">
+              <p className="text-xs tracking-[0.14em] text-[#E8EEF7]/84">
                 Created by Amani{' '}
-                <span className="font-semibold text-[#E8C77B]">
+                <span className="font-semibold text-[#F5D37A]">
                   @NexusTechSolutions
                 </span>
               </p>

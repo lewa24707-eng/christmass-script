@@ -43,10 +43,10 @@ interface ConfettiPiece {
 }
 
 const GOLD_PALETTES = [
-  ['#FFF8E9', '#F6E2AE', '#E8C77B'],
-  ['#FFF9EE', '#E8C77B', '#CFA249'],
-  ['#FDECC2', '#E8C77B', '#D4A857'],
-  ['#FFF8E9', '#F0D58C', '#C49A45'],
+  ['#FFF8E9', '#F6DC8C', '#E8C05A'],
+  ['#FFFFFF', '#D8E5F8', '#9FBFF2'],
+  ['#FFF0F5', '#F299B0', '#F5D37A'],
+  ['#E8D9FF', '#B794F4', '#F6DC8C'],
 ];
 
 export function Fireworks({ onFireworkBloom }: FireworksProps) {
@@ -86,22 +86,22 @@ export function Fireworks({ onFireworkBloom }: FireworksProps) {
     const rockets: Rocket[] = [];
     const sparks: Spark[] = [];
 
-    const confettiColors = ['#E8C77B', '#F6E2AE', '#FFF8E9', '#C8A151'];
-    const confettiCount = width < 768 ? 28 : 48;
+    const confettiColors = ['#F5D37A', '#F299B0', '#E8EEF7', '#B794F4', '#FFE7A3'];
+    const confettiCount = width < 768 ? 38 : 64;
     const confetti: ConfettiPiece[] = Array.from(
       { length: confettiCount },
       (_, idx) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        w: 4 + Math.random() * 4.5,
-        h: 2 + Math.random() * 2.4,
-        vy: 18 + Math.random() * 28,
-        vx: (Math.random() - 0.5) * 14,
+        w: 4.5 + Math.random() * 5,
+        h: 2.2 + Math.random() * 2.6,
+        vy: 22 + Math.random() * 34,
+        vx: (Math.random() - 0.5) * 18,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 3.2,
+        spin: (Math.random() - 0.5) * 3.8,
         swayPhase: Math.random() * Math.PI * 2,
         color: confettiColors[idx % confettiColors.length],
-        opacity: 0.35 + Math.random() * 0.45,
+        opacity: 0.42 + Math.random() * 0.48,
       })
     );
 

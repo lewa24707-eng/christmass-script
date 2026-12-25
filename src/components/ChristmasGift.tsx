@@ -64,7 +64,7 @@ export function ChristmasGift({
 
     const originX = width / 2;
     const originY = height / 2 - 12;
-    const colors = ['#FFF8E9', '#F6E2AE', '#E8C77B', '#D4A84E', '#FDECC2'];
+    const colors = ['#FFF8E9', '#F5D37A', '#F299B0', '#C4B5FD', '#E8EEF7'];
 
     const particles: BurstParticle[] = Array.from({ length: 145 }, (_, i) => {
       const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45;
@@ -181,10 +181,10 @@ export function ChristmasGift({
           {dedicationText || 'Wrapped with Care'}
         </p>
         <h2 className="font-display mt-3 text-[clamp(2.1rem,5vw,3.1rem)] leading-[1.08] font-medium text-[#FFF8E9] text-balance">
-          A Gift Waiting for You
+          A 2027 Surprise Awaits
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#FFF8E9]/70 sm:text-base">
-          Tap the golden ribbon to unwrap your Christmas wish.
+        <p className="mt-3 text-sm leading-relaxed text-[#E8EEF7]/72 sm:text-base">
+          Tap the golden ribbon to kick off your New Year celebration.
         </p>
       </motion.div>
 
@@ -380,7 +380,7 @@ export function ChristmasGift({
                   transformOrigin: 'center center',
                   transform: 'translateY(-50%) rotateX(90deg)',
                   background:
-                    'linear-gradient(145deg, #1F5147 0%, #102A25 65%, #0A1B17 100%)',
+                    'linear-gradient(145deg, #3B2878 0%, #1F1748 65%, #0D0B22 100%)',
                 }}
               >
                 <div className="ribbon-gold-v absolute inset-y-0 left-1/2 w-[16%] -translate-x-1/2" />
@@ -463,7 +463,7 @@ export function ChristmasGift({
           disabled={isOpening}
           className="btn-champagne inline-flex min-h-[48px] items-center justify-center rounded-full px-8 py-3 text-xs font-semibold tracking-[0.16em] uppercase whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF8E9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07111D]"
         >
-          Tap to Open Gift
+          Tap to Open 2027
         </button>
 
         {onBack && (

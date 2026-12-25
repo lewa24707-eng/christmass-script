@@ -111,13 +111,13 @@ export function buildShareMessage(recipient: string, sender: string): string {
   const cleanFrom = sanitizeName(sender);
 
   if (cleanTo && cleanFrom) {
-    return `🤗😇 Have you seen this, ${cleanTo}???\n*${cleanFrom}* sent you a special Christmas surprise 🎁\n💁 *Open This*\n👇👇👇👇`;
+    return `🥂✨ Have you seen this, ${cleanTo}???\n*${cleanFrom}* sent you a special Happy New Year 2027 surprise 🎆\n💁 *Open This*\n👇👇👇👇`;
   }
   if (cleanFrom) {
-    return `🤗😇 Have you seen this???\n*${cleanFrom}* sent you a special surprise message 🎁\n💁 *Open This*\n👇👇👇👇`;
+    return `🥂✨ Have you seen this???\n*${cleanFrom}* sent you a special Happy New Year 2027 surprise 🎆\n💁 *Open This*\n👇👇👇👇`;
   }
   if (cleanTo) {
-    return `🤗😇 Have you seen this, ${cleanTo}???\nSomeone sent you a special Christmas surprise 🎁\n💁 *Open This*\n👇👇👇👇`;
+    return `🥂✨ Have you seen this, ${cleanTo}???\nSomeone sent you a special Happy New Year 2027 surprise 🎆\n💁 *Open This*\n👇👇👇👇`;
   }
-  return `🤗😇 Have you seen this???\nSomeone sent you a special Christmas surprise 🎁\n💁 *Open This*\n👇👇👇👇`;
+  return `🥂✨ Have you seen this???\nSomeone sent you a special Happy New Year 2027 surprise 🎆\n💁 *Open This*\n👇👇👇👇`;
 }

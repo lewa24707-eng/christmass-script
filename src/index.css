@@ -26,7 +26,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: #07111D;
+  background-color: #050814;
   color: #FFF8E9;
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -212,14 +212,14 @@ body {
 
 .gift-box-velvet {
   background:
-    radial-gradient(circle at 28% 22%, rgba(44, 102, 89, 0.55) 0%, transparent 58%),
-    linear-gradient(155deg, #1A433B 0%, #102A25 56%, #081814 100%);
+    radial-gradient(circle at 28% 22%, rgba(132, 92, 224, 0.42) 0%, transparent 58%),
+    linear-gradient(155deg, #2A1C56 0%, #151132 56%, #08091A 100%);
 }
 
 .gift-box-velvet-dark {
   background:
-    radial-gradient(circle at 70% 25%, rgba(36, 86, 74, 0.42) 0%, transparent 60%),
-    linear-gradient(160deg, #14362F 0%, #0C211D 58%, #061310 100%);
+    radial-gradient(circle at 70% 25%, rgba(102, 72, 188, 0.34) 0%, transparent 60%),
+    linear-gradient(160deg, #1E1540 0%, #0F0D26 58%, #060714 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -237,7 +237,7 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #07111D;
+  background: #050814;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(232, 199, 123, 0.28);

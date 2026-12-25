@@ -99,8 +99,8 @@ export function ShareController({
     try {
       await navigator.share({
         title: wish.recipient
-          ? `A Christmas Wish for ${wish.recipient}`
-          : 'A Christmas Wish 2026',
+          ? `Happy New Year 2027, ${wish.recipient}`
+          : 'Happy New Year 2027',
         text: shareText,
         url: shareUrl,
       });
@@ -108,7 +108,7 @@ export function ShareController({
     } catch (err) {
       const error = err as { name?: string };
       if (error?.name !== 'AbortError') {
-        setShareFeedback('Sharing was unavailable. Use WhatsApp or Copy Link.');
+        setShareFeedback('Sharing was unavailable. Use WhatsApp, Instagram, or Copy Link.');
       }
     }
   };
@@ -142,7 +142,7 @@ export function ShareController({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#030810]/82 p-4 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#03050F]/85 p-4 sm:items-center"
           role="dialog"
           aria-modal="true"
           aria-labelledby="share-modal-title"
@@ -153,7 +153,7 @@ export function ShareController({
             exit={{ opacity: 0, y: 18, scale: 0.98 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="safe-pb w-full max-w-md rounded-2xl border border-[#E8C77B]/30 bg-[#081320] p-6 shadow-2xl sm:p-8"
+            className="safe-pb w-full max-w-md rounded-2xl border border-[#F5D37A]/35 bg-[#0C0B20] p-6 shadow-2xl sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -161,12 +161,12 @@ export function ShareController({
                   id="share-modal-title"
                   className="font-display text-[1.9rem] leading-tight font-medium text-[#FFF8E9]"
                 >
-                  Share Your Greeting
+                  Share Your 2027 Wish
                 </h3>
-                <p className="mt-1.5 text-sm text-[#FFF8E9]/68">
+                <p className="mt-1.5 text-sm text-[#E8EEF7]/70">
                   {wish.isPersonalized
                     ? 'Names and your personal note stay preserved in this link.'
-                    : 'Share this Christmas surprise on WhatsApp or Instagram.'}
+                    : 'Share this Happy New Year 2027 surprise on WhatsApp or Instagram.'}
                 </p>
               </div>
               <button
